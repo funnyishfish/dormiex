@@ -342,7 +342,7 @@ class TwitchEventSub(DurableObject):
 					'Content-Type': "application/json"
 				}
 			)
-		data = await request.json()
+		data = await response.json()
 		avatar_hash = data.get("avatar")
 		ext = "gif" if avatar_hash.startswith("a_") else "png"
 		avatar_url = f"https://cdn.discordapp.com/avatars/{discord_user_id}/{avatar_hash}.{ext}?size=1024"
